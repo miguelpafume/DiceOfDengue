@@ -41,4 +41,6 @@ env.bak/
 venv.bak/
 
 CSV/
+CSV_novos/
+CSV_padrao/
 temp.csv
