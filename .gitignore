@@ -40,5 +40,6 @@ ENV/
 env.bak/
 venv.bak/
 
-CSV/
+csv/*
+csvEditado/*
 temp.csv
