@@ -125,7 +125,7 @@ class dataIndex(IntEnum):
     MIGRADO_W = 120
 
 # Quais colunas vamos manter
-columnsIndices = [
+colunasFiltradas = [
     dataIndex.ID_AGRAVO,
     dataIndex.DT_NOTIFIC,
     dataIndex.SEM_NOT,
