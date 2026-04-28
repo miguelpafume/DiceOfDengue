@@ -47,13 +47,12 @@ class MySql:
                 cursor.execute(loadSql)
 
             self.conexaoRaiz.commit()
-            
-        finally:
-            self.conexaoRaiz.close()
-
+        
+        except Exception as err:
+            print(err)
 
     def criarTabelaVazia(self, nomeTabela, arquivosCsv):
-    # Cria um csv vazio apenas para gerar a tabela do MySQL
+        # Cria um csv vazio apenas para gerar a tabela do MySQL
         if arquivosCsv:
             esquemaTabela = {
                 dataIndex.NU_ANO.name: Integer(),
@@ -65,3 +64,6 @@ class MySql:
             
             emptyCsv.to_sql(name=nomeTabela, con=self.conexao, if_exists='replace', index=False, dtype=esquemaTabela)
             print("Tabela vazia criada.\n")
+
+    def fecharConexao(self):
+        self.conexaoRaiz.close()

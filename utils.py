@@ -6,36 +6,32 @@ def converterIdade(numero):
     if pd.isna(numero):
         return numero
     
-    numero_str = str(numero)
-    primeiro_caracter = numero_str[0]
+    numeroStr = str(numero)
+    primeiroCaracter = numeroStr[0]
 
     try:
-        numero_atual = int(numero_str[1:])
+        numeroAtual = int(numeroStr[1:])
     except:
         return None
     
     # Hora
-    if primeiro_caracter == '1': 
-        valor_ano = (numero_atual / 24) / 365
+    if primeiroCaracter == '1': 
+        valor_ano = (numeroAtual / 24) / 30
 
     # Dia    
-    elif primeiro_caracter == '2':
-        valor_ano = (numero_atual / 365)
+    elif primeiroCaracter == '2':
+        valor_ano = numeroAtual / 30
 
     # Mes
-    elif primeiro_caracter == '3':
-        valor_ano = (numero_atual) / 12
+    elif primeiroCaracter == '3':
+        valor_ano = numeroAtual
 
     # Ano
-    elif primeiro_caracter == '4':
-        valor_ano = numero_atual
+    elif primeiroCaracter == '4':
+        valor_ano = numeroAtual * 12
 
-    try:
-        return valor_ano
+    return valor_ano
     
-    except:
-        print('ERRO: converterIdade | Util.py')
-        return None
 
 
 
@@ -73,8 +69,8 @@ def operacoesUtils(op, coluna ,serie, valor, df = None):
         return serie < valor
     
     if op == 'between':
-        min, max = valor
-        return serie.between(min, max)
+        minValue, maxValue = valor
+        return serie.between(minValue, maxValue)
     
     if op == '!=':
         return serie != valor
@@ -90,14 +86,14 @@ def operacoesUtils(op, coluna ,serie, valor, df = None):
         if op == 'colunas':
             return operacoesUtilsColunas(op, coluna, serie, valor, df)
 
-        operacao_valor, valor_operacao, limite = valor
+        operacaoValor, valorOperacao, limite = valor
 
         #Operandos #Cuidado, SERIE opera com True e False
         if op == '+': #NU_IDADE_N=('+', ('__', 20, 30)) exp, se a idade + 20 == 30
-            return serie + valor_operacao == limite
+            return serie + valorOperacao == limite
     
         if op == '-':
-            return serie + valor_operacao == limite
+            return serie - valorOperacao == limite
 
     raise ValueError('Condição não encotrada')
 

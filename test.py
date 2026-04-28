@@ -1,4 +1,4 @@
-import dados.py
+import dados
 
 import os
 import glob
